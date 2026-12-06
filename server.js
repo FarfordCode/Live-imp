@@ -13,6 +13,12 @@ const io = new Server(server, {
 const PORT = process.env.PORT || 3000;
 const rooms = new Map();
 
+const path = require("path");
+
+app.get("/", (_req, res) => {
+  res.sendFile(path.join(__dirname, "index.html"));
+});
+
 app.use(express.static("public"));
 app.get("/health", (_req, res) => res.json({ ok: true, service: "Live Imposible" }));
 
