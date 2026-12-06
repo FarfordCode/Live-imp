@@ -2,6 +2,7 @@ const express = require("express");
 const http = require("http");
 const { Server } = require("socket.io");
 const crypto = require("crypto");
+const path = require("path");
 
 const app = express();
 const server = http.createServer(app);
@@ -11,16 +12,21 @@ const io = new Server(server, {
 });
 
 const PORT = process.env.PORT || 3000;
+const PUBLIC_DIR = path.join(__dirname, "public");
 const rooms = new Map();
 
-const path = require("path");
-
-app.get("/", (_req, res) => {
-  res.sendFile(path.join(__dirname, "index.html"));
+// Health check for Render.
+app.get("/health", (_req, res) => {
+  res.json({ ok: true, service: "Live Imposible" });
 });
 
-app.use(express.static("public"));
-app.get("/health", (_req, res) => res.json({ ok: true, service: "Live Imposible" }));
+// Serve the actual application frontend from /public.
+// IMPORTANT: do not serve the old root index.html bootstrap page.
+app.use(express.static(PUBLIC_DIR));
+
+app.get("/", (_req, res) => {
+  res.sendFile(path.join(PUBLIC_DIR, "index.html"));
+});
 
 function makeRoomId() {
   return crypto.randomBytes(3).toString("hex").toUpperCase();
