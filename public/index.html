@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#11121d">
+  <meta name="description" content="Live Imposible — видеовстречи и совместная работа онлайн.">
+  <title>Live Imposible — видеовстречи</title>
+  <link rel="icon" href="/logo.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <a class="brand" href="/" aria-label="Live Imposible">
+        <img src="/logo.svg" alt="" class="brand-icon">
+        <span>Live <b>Imposible</b></span>
+      </a>
+      <div class="top-actions"><span class="secure-dot"></span><span>Видеовстречи онлайн</span></div>
+    </header>
+
+    <main>
+      <section id="landing" class="landing">
+        <div class="hero-copy">
+          <div class="eyebrow"><span class="pulse"></span> ПРОСТРАНСТВО ДЛЯ ОБЩЕНИЯ</div>
+          <h1>Встречи, которые<br><span>сближают.</span></h1>
+          <p class="hero-sub">Создавайте комнаты, общайтесь по видео и делитесь экраном. Просто отправьте код — и можно начинать.</p>
+          <div class="join-card">
+            <label for="displayName">Ваше имя</label>
+            <input id="displayName" maxlength="32" placeholder="Например, Алекс" autocomplete="name">
+            <div class="action-row">
+              <button id="createBtn" class="primary-btn"><span>＋</span> Создать встречу</button>
+              <button id="showJoinBtn" class="secondary-btn">Войти по коду</button>
+            </div>
+            <div id="joinForm" class="join-form hidden">
+              <label for="roomCode">Код комнаты</label>
+              <div class="code-row">
+                <input id="roomCode" maxlength="12" placeholder="Например, A1B2C3">
+                <button id="joinBtn" class="primary-btn">Войти</button>
+              </div>
+            </div>
+            <p id="landingError" class="error-text" role="alert"></p>
+          </div>
+          <div class="trust-row"><span>● Без установки приложения</span><span>● До 8 участников в MVP</span></div>
+        </div>
+        <div class="hero-art" aria-hidden="true">
+          <div class="orb orb-one"></div><div class="orb orb-two"></div>
+          <div class="preview-window">
+            <div class="preview-top"><i></i><i></i><i></i><span>live room</span></div>
+            <div class="preview-people">
+              <div class="preview-person p1"><div class="avatar">A</div><span>Алекс</span></div>
+              <div class="preview-person p2"><div class="avatar">M</div><span>Мария</span></div>
+              <div class="preview-person p3"><div class="avatar">J</div><span>Jordan</span></div>
+              <div class="preview-person p4"><div class="avatar">+</div><span>Вы</span></div>
+            </div>
+            <div class="preview-controls"><b>●</b><b>▣</b><b class="end">☎</b><b>•••</b></div>
+          </div>
+          <div class="floating-note"><span class="note-icon">✦</span><span><b>Всё готово</b><small>Ваша комната ждёт вас</small></span></div>
+        </div>
+      </section>
+
+      <section id="meeting" class="meeting hidden">
+        <div class="meeting-header">
+          <div><div class="eyebrow"><span class="pulse"></span> ВСТРЕЧА ИДЁТ</div><h2>Комната <span id="meetingRoomCode"></span></h2></div>
+          <button id="copyInviteBtn" class="invite-btn">⧉ Скопировать приглашение</button>
+        </div>
+        <div class="meeting-layout">
+          <div class="stage-column">
+            <div id="videoGrid" class="video-grid">
+              <div class="video-tile local-tile" id="localTile">
+                <video id="localVideo" autoplay playsinline muted></video>
+                <div class="video-placeholder" id="localPlaceholder"><div class="avatar large" id="localAvatar">?</div><span>Включите камеру</span></div>
+                <span class="tile-name" id="localName">Вы</span><span class="you-tag">ВЫ</span>
+              </div>
+            </div>
+            <div class="controls">
+              <button id="micBtn" class="control-btn" aria-label="Выключить микрофон"><span>🎙</span><small>Микрофон</small></button>
+              <button id="cameraBtn" class="control-btn" aria-label="Выключить камеру"><span>▣</span><small>Камера</small></button>
+              <button id="shareBtn" class="control-btn"><span>▱</span><small>Экран</small></button>
+              <button id="chatToggleBtn" class="control-btn"><span>▤</span><small>Чат</small></button>
+              <button id="leaveBtn" class="leave-btn"><span>☎</span><small>Покинуть</small></button>
+            </div>
+            <p class="meeting-hint" id="meetingStatus">Подключаемся к комнате…</p>
+          </div>
+          <aside class="side-panel">
+            <div class="panel-tabs"><button class="tab active" data-tab="people">Участники <b id="participantCount">1</b></button><button class="tab" data-tab="chat">Чат</button></div>
+            <div id="peoplePanel" class="panel-content">
+              <div class="panel-heading">В комнате</div>
+              <div id="participantList" class="participant-list"></div>
+            </div>
+            <div id="chatPanel" class="panel-content hidden">
+              <div id="chatMessages" class="chat-messages"><div class="empty-chat">Сообщения встречи появятся здесь.</div></div>
+              <form id="chatForm" class="chat-form"><input id="chatInput" maxlength="1000" placeholder="Написать сообщение…"><button aria-label="Отправить">➤</button></form>
+            </div>
+          </aside>
+        </div>
+      </section>
+    </main>
+    <footer><span>© 2026 Live Imposible</span><span>Создано для общения</span></footer>
+  </div>
+  <div id="toast" class="toast" role="status"></div>
+  <script src="/socket.io/socket.io.js"></script>
+  <script src="/app.js"></script>
+</body>
+</html>
