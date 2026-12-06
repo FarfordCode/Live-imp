@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html translate="no" lang="ru">
+  <head>
+    <meta charset="utf-8">
+    <meta name="google" content="notranslate">
+    <style>html{background-color:#FFFFFF}@media(prefers-color-scheme:dark){html{background-color:#1D1D2C}}</style>
+    <meta name="theme-color" content="#FFFFFF" media="(prefers-color-scheme: light)"><meta name="theme-color" content="#1D1D2C" media="(prefers-color-scheme: dark)">
+    <link rel="icon" type="image/svg+xml" href="./live-imposible-logo.svg">
+    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=0">
+    <meta name="description" content="Live Imposible — онлайн-встречи и видеоконференции.">
+    <meta name="facebook-domain-verification" content="teaa9fqgpmeijbd09zqcleedrdarrr">
+    <meta property="og:title" content="Live Imposible">
+    <meta property="og:description" content="Live Imposible — онлайн-встречи и видеоконференции.">
+    <meta property="og:image" content="./live-imposible-logo.svg">
+    <meta property="og:image:type" content="image/svg">
+    <meta property="og:image:width" content="128">
+    <meta property="og:image:height" content="128">
+    <title>Live Imposible</title>
+    <link rel="apple-touch-icon" href="./live-imposible-logo.svg">
+    <!--
+      manifest.json provides metadata used when your web app is installed on a
+      user's mobile device or desktop. See https://developers.google.com/web/fundamentals/web-app-manifest/
+    -->
+    <link rel="manifest" href="https://edu.livedigital.space/manifest.json">
+    
+    
+    
+    
+    
+      <!-- Yandex.Metrika counter -->
+      <script>
+        (function (m, e, t, r, i, k, a) {
+          m[i] = m[i] || function () { (m[i].a = m[i].a || []).push(arguments) };
+          m[i].l = 1 * new Date(); k = e.createElement(t), a = e.getElementsByTagName(t)[0], k.async = 1, k.src = r, a.parentNode.insertBefore(k, a)
+        })
+          (window, document, "script", "https://mc.yandex.ru/metrika/tag.js?id=73230112", "ym");
+<br>
+        ym('73230112', "init", {
+          defer: true,
+          clickmap: true,
+          trackLinks: false,
+        });
+<br>
+        ym('73230112', "init", {triggerEvent: true});
+        ym('73230112', "params", {ya_inited: true});
+      </script>
+      <!-- /Yandex.Metrika counter -->
+    
+    <script>
+      (function () {
+        var baseUrl = 'https://moodhood-analytics.livedigital.space/v1';
+        if ('0' === '1' || !baseUrl) return;
+        var endpoint = baseUrl + '/log';
+        var toUrl = function (url) {
+          if (!url) return undefined;
+          try { return new URL(url, window.location.href).toString(); } catch (err) { return String(url); }
+        };
+        var isCrossOrigin = function (url) {
+          if (!url) return undefined;
+          try { return new URL(url, window.location.href).origin !== window.location.origin; } catch (err) { return undefined; }
+        };
+        var stringifyReason = function (reason) {
+          if (typeof reason === 'string') return reason;
+          if (reason && typeof reason.message === 'string') return reason.message;
+          try { return JSON.stringify(reason); } catch (err) { return String(reason); }
+        };
+        var sendLog = function (level, message, meta) {
+          var clUid;
+          try { clUid = localStorage.getItem('clientUniqueId') || undefined; } catch (err) { clUid = undefined; }
+          fetch(endpoint, {
+            method: 'POST',
+            credentials: 'include',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ message: message, level: level, meta: Object.assign({ clUid: clUid }, meta || {}) }),
+          }).catch(function () {});
+        };
+        var onError = function (event) {
+          var target = event.target;
+          if (target && target !== window) {
+            var sourceUrl = target.currentSrc || target.src || target.href;
+            sendLog('warn', 'Bootstrap: failed to load resource', {
+              case: 'bootstrap.resource_load_error',
+              reason: 'Resource loading failed',
+              tagName: target.tagName,
+              source: toUrl(sourceUrl),
+              isCrossOrigin: isCrossOrigin(sourceUrl),
+              readyState: document.readyState,
+            });
+            return;
+          }
+          var runtimeError = event.error;
+          sendLog('error', 'Bootstrap: runtime error', {
+            case: 'bootstrap.runtime_error',
+            reason: event.message || (runtimeError && runtimeError.message) || 'Unknown runtime error',
+            filename: toUrl(event.filename),
+            lineno: event.lineno,
+            colno: event.colno,
+            stack: runtimeError && runtimeError.stack,
+          });
+        };
+        var onUnhandledRejection = function (event) {
+          var reason = event.reason;
+          sendLog('error', 'Bootstrap: unhandled promise rejection', {
+            case: 'bootstrap.unhandled_rejection',
+            reason: stringifyReason(reason),
+            stack: reason && reason.stack,
+          });
+        };
+        var unsubscribeBootstrapListeners = function () {
+          window.removeEventListener('error', onError, true);
+          window.removeEventListener('unhandledrejection', onUnhandledRejection);
+          window.removeEventListener('load', onWindowLoad);
+        };
+        var onWindowLoad = function () {
+          unsubscribeBootstrapListeners();
+        };
+        window.addEventListener('error', onError, true);
+        window.addEventListener('unhandledrejection', onUnhandledRejection);
+        window.addEventListener('load', onWindowLoad);
+      }());
+    </script>
+<br>
+    <script type="text/javascript">
+      window.lsdProductionBuild = true;
+    </script>
+<br>
+    <style>
+      div#carrotquest-messenger-collapsed-container.carrotquest-messenger-right_bottom {
+        overflow: hidden;
+        width: 0;
+        height: 0;
+      }
+<br>
+      .grecaptcha-badge {
+        visibility: hidden;
+      }
+    </style>
+    <script>
+      window.lsd = {
+        version: '6.309.1',
+        buildDate: "%BUILD_DATE%",
+      };
+      console.log('version', window.lsd.version);
+      console.log(new Date(window.lsd.buildDate));
+<br>
+<br>
+    </script>
+    
+    <script type="module" id="bootstrap">export class Bootstrap{async fetchWithRetry(t,r=3,n=1e3){if(r<=0)throw new Error("Bootstrap: maxRetries must be greater than 0");for(let s=1;s<=r;s++)try{const i=await fetch(t);if(!i.ok)throw new Error(`Bootstrap: Failed to fetch ${t}`);return await i.json()}catch(i){const a=i;if(console.warn(`Bootstrap: fetch attempt ${s} failed: ${a.message}`),s<r){const e=n*2**(s-1);await new Promise(o=>{setTimeout(o,e)})}else throw console.error(`Bootstrap: max retries (${r}) exceeded. Last error: ${a.message}`),a}throw new Error("Unreachable")}setStorageValue(t,r){try{localStorage.setItem(t,r)}catch{sessionStorage.setItem(t,r)}}getStorageValue(t){try{return localStorage.getItem(t)}catch{return sessionStorage.getItem(t)}}getForcedVariant(){const t=this.getStorageValue("forceVariant");return t==="stable"||t==="canary"?t:null}generateClientUniqueId(){return crypto.randomUUID()}getClientUniqueId(){const t=this.getStorageValue("clientUniqueId");if(t)return t;const r=this.generateClientUniqueId();return this.setStorageValue("clientUniqueId",r),r}pickBucket(t,r){function n(s,i=0,a=99){let e=0;for(let o=0;o<s.length;o++){const c=s.charCodeAt(o);e=(e<<5)-e+c,e&=e}return e=Math.abs(e),i+e%(a-i+1)}return n(t+r)}injectAssets(t,r){const n=document.querySelector("head");if(!n)throw new Error("Head tag not found");if(!t.entry)throw new Error("Entry module not provided");function s(e,o){const c=document.createElement("script");return c.src=`${r}${e}`,c.crossOrigin="",o&&(c.type=o),c}function i(e,o){const c=document.createElement("link");return c.rel=o,c.href=`${r}${e}`,c.setAttribute("crossorigin",""),c}t.preload.forEach(e=>{if(e.endsWith(".woff2")){const o=i(e,"preload");o.as="font",o.type="font/woff2",n.appendChild(o)}});const a=s(t.entry,"module");n.appendChild(a);for(const e of t.js)n.appendChild(i(e,"modulepreload"));for(const e of t.css)n.appendChild(i(e,"stylesheet"))}selectReleaseVariant(t,r,n){const s=this.getForcedVariant();if(s)return s;if(n===0)return"stable";if(n===100)return"canary";const i=`bucket-${t}`,a=this.getStorageValue(i),e=a?Number(a):this.pickBucket(t,r);return a||this.setStorageValue(i,String(e)),e<n?"canary":"stable"}async loadReleaseAssetsConfig(t,r){if(!r)throw new Error("clientUniqueId is required");const n=await this.fetchWithRetry(`${t}?ts=${Date.now()}`),{experimentId:s,rolloutPercent:i}=n,a=this.selectReleaseVariant(s,r,i),e=n[a],o=await this.fetchWithRetry(`${e}?ts=${Date.now()}`);return{baseUrl:new URL(e).origin,assets:o}}async init(t){const r=this.getClientUniqueId();if(!r)throw new Error("clientUniqueId is required");try{const{assets:n,baseUrl:s}=await this.loadReleaseAssetsConfig(t,r);this.injectAssets(n,s)}catch(n){throw document.write(`Failed to load page: ${n}`),n}}}import.meta.env||new Bootstrap().init("/rollout-config.json");
+</script>
+</head>
+  <body>
+<br>
+    <noscript>You need to enable JavaScript to run this app.</noscript>
+    <div id="root" data-version="6.309.1"></div>
+  </body>
+</html>
